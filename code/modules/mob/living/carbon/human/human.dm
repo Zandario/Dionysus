@@ -844,12 +844,11 @@
 
 /mob/living/carbon/human/vv_get_dropdown()
 	. = ..()
-	VV_DROPDOWN_OPTION("", "---------")
-	VV_DROPDOWN_OPTION(VV_HK_COPY_OUTFIT, "Copy Outfit")
-	VV_DROPDOWN_OPTION(VV_HK_MOD_MUTATIONS, "Add/Remove Mutation")
-	VV_DROPDOWN_OPTION(VV_HK_MOD_QUIRKS, "Add/Remove Quirks")
-	VV_DROPDOWN_OPTION(VV_HK_SET_SPECIES, "Set Species")
-	VV_DROPDOWN_OPTION(VV_HK_SEND_TO_CRYO, "Send to Cryogenic Storage")
+	VV_DROPDOWN_OPTION("Human", VV_HK_COPY_OUTFIT, "Copy Outfit")
+	VV_DROPDOWN_OPTION("Human", VV_HK_MOD_MUTATIONS, "Add/Remove Mutation")
+	VV_DROPDOWN_OPTION("Human", VV_HK_MOD_QUIRKS, "Add/Remove Quirks")
+	VV_DROPDOWN_OPTION("Human", VV_HK_SET_SPECIES, "Set Species")
+	VV_DROPDOWN_OPTION("Human", VV_HK_SEND_TO_CRYO, "Send to Cryogenic Storage")
 
 /mob/living/carbon/human/vv_do_topic(list/href_list)
 	. = ..()
@@ -1343,4 +1342,3 @@
 	if(legs_exposure)
 		apply_damage(0.6 * temp_multiplier * legs_exposure, BURN, BODY_ZONE_L_LEG)
 		apply_damage(0.6 * temp_multiplier * legs_exposure, BURN, BODY_ZONE_R_LEG)
-

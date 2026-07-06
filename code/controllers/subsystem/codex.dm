@@ -36,8 +36,7 @@ SUBSYSTEM_DEF(codex)
 
 /datum/controller/subsystem/codex/vv_get_dropdown()
 	. = ..()
-	VV_DROPDOWN_OPTION("", "---")
-	VV_DROPDOWN_OPTION(VV_HK_REGENERATE_CODEX, "Regenerate Search Database")
+	VV_DROPDOWN_OPTION("Codex", VV_HK_REGENERATE_CODEX, "Regenerate Search Database")
 
 /datum/controller/subsystem/codex/vv_do_topic(href_list)
 	. = ..()

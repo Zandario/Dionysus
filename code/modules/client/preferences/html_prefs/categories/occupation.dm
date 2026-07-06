@@ -70,7 +70,7 @@
 		var/is_banned = job_bans[job.id] == "banned"
 		var/is_too_new = job_bans[job.id]?["job_days_left"]
 		var/job_priority = priority2text[(job_prefs[job.id] + 1)]
-		var/title_link = length(job.titles) > 1 ? button_element(src, job.get_title_name(usr), "change_alt_title=1;prefs=\ref[prefs];job=[job.id]") : "[job.get_title_name()]"
+		var/title_link = length(job.titles) > 1 ? button_element(src, job.get_title_name(usr.client), "change_alt_title=1;prefs=\ref[prefs];job=[job.id]") : "[job.get_title_name()]"
 		var/rejection_reason = ""
 
 		if(is_banned)

@@ -510,7 +510,7 @@
 
 /datum/spacevine_controller/vv_get_dropdown()
 	. = ..()
-	VV_DROPDOWN_OPTION(VV_HK_SPACEVINE_PURGE, "Delete Vines")
+	VV_DROPDOWN_OPTION("Spacevine Controller", VV_HK_SPACEVINE_PURGE, "Delete Vines")
 
 /datum/spacevine_controller/vv_do_topic(href_list)
 	. = ..()

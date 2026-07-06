@@ -23,7 +23,7 @@
 	var/icon/sprite
 	var/hash
 
-	var/type = islist? /list : thing.type
+	var/type = islist ? /list : thing.type
 	var/no_icon = FALSE
 
 	if(!SSlag_switch.measures[DISABLE_VV_ICON_PREVIEW])
@@ -65,24 +65,35 @@
 	if(!islist && thing.gc_destroyed)
 		deleted_line = VV_MSG_DELETED
 
-	var/list/dropdownoptions
+	var/alist/dropdownoptions
 	if (islist)
-		dropdownoptions = list(
-			"---",
-			"Add Item" = VV_HREF_TARGETREF_INTERNAL(refid, VV_HK_LIST_ADD),
-			"Remove Nulls" = VV_HREF_TARGETREF_INTERNAL(refid, VV_HK_LIST_ERASE_NULLS),
-			"Remove Dupes" = VV_HREF_TARGETREF_INTERNAL(refid, VV_HK_LIST_ERASE_DUPES),
-			"Set len" = VV_HREF_TARGETREF_INTERNAL(refid, VV_HK_LIST_SET_LENGTH),
-			"Shuffle" = VV_HREF_TARGETREF_INTERNAL(refid, VV_HK_LIST_SHUFFLE),
-			"Show VV To Player" = VV_HREF_TARGETREF_INTERNAL(refid, VV_HK_EXPOSE),
-			"---"
+		dropdownoptions = alist(
+			"List" = alist(
+				"Add Item" = VV_HREF_TARGETREF_INTERNAL(refid, VV_HK_LIST_ADD),
+				"Remove Nulls" = VV_HREF_TARGETREF_INTERNAL(refid, VV_HK_LIST_ERASE_NULLS),
+				"Remove Dupes" = VV_HREF_TARGETREF_INTERNAL(refid, VV_HK_LIST_ERASE_DUPES),
+				"Set len" = VV_HREF_TARGETREF_INTERNAL(refid, VV_HK_LIST_SET_LENGTH),
+				"Shuffle" = VV_HREF_TARGETREF_INTERNAL(refid, VV_HK_LIST_SHUFFLE),
+				"Show VV To Player" = VV_HREF_TARGETREF_INTERNAL(refid, VV_HK_EXPOSE),
 			)
-		for(var/i in 1 to length(dropdownoptions))
-			var/name = dropdownoptions[i]
-			var/link = dropdownoptions[name]
-			dropdownoptions[i] = "<option value[link? "='[link]'":""]>[name]</option>"
+		)
+		// for(var/i in 1 to length(dropdownoptions["List"]))
+		// 	var/name = dropdownoptions["List"][i]
+		// 	var/link = dropdownoptions["List"][name]
+		// 	dropdownoptions["List"][i] = "<option value[link? "='[link]'":""]>[name]</option>"
 	else
 		dropdownoptions = thing.vv_get_dropdown()
+
+
+	var/list/dropdown_optgroups = list()
+
+	for(var/category in dropdownoptions)
+		dropdown_optgroups += "<optgroup label='[category]'>" + dropdownoptions[category] + "</optgroup>"
+		// for(var/i in 1 to length(optgroup))
+		// 	var/name = optgroup[i]
+		// 	var/link = optgroup[name]
+		// 	dropdown_optgroups += "<option value[link? "='[link]'":""]>[name]</option>"
+		// dropdown_optgroups += "</optgroup>"
 
 	var/list/names = list()
 	if(!islist)
@@ -211,6 +222,8 @@
 				document.getElementById(what.substr(0, idx)).innerHTML = what.substr(idx + 1);
 			}
 		</script>
+		<header>
+
 		<div align='center'>
 			<table width='100%'>
 				<tr>
@@ -236,14 +249,11 @@
 					</td>
 					<td width='50%'>
 						<div align='center'>
-							<a id='refresh_link' href='?_src_=vars;
-datumrefresh=[refid];[HrefToken()]'>Refresh</a>
+							<a id='refresh_link' href='?_src_=vars; datumrefresh=[refid];[HrefToken()]'>Refresh</a>
 							<form>
-								<select name="file" size="1"
-									onchange="handle_dropdown(this)"
-									onmouseclick="this.focus()">
-									<option value selected>Select option</option>
-									[dropdownoptions.Join()]
+								<select name="file" size="1" onchange="handle_dropdown(this)" onmouseclick="this.focus()">
+									<option value="" selected>Select option</option>
+									[dropdown_optgroups.Join()]
 								</select>
 							</form>
 						</div>

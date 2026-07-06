@@ -376,8 +376,8 @@ GLOBAL_LIST_EMPTY(fax_machines)
 
 /obj/machinery/fax_machine/vv_get_dropdown()
 	. = ..()
-	VV_DROPDOWN_OPTION(VV_SEND_FAX, "Send new fax")
-	VV_DROPDOWN_OPTION(VV_SEND_MARKED_FAX, "Send marked paper as fax")
+	VV_DROPDOWN_OPTION("Fax Machine", VV_SEND_FAX, "Send new fax")
+	VV_DROPDOWN_OPTION("Fax Machine", VV_SEND_MARKED_FAX, "Send marked paper as fax")
 
 /obj/machinery/fax_machine/vv_do_topic(list/href_list)
 	. = ..()

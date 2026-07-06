@@ -309,7 +309,7 @@ DEFINE_INTERACTABLE(/obj/item)
 
 	if(LAZYLEN(embedding))
 		updateEmbedding()
-		
+
 /obj/item/Destroy(force)
 	// This var exists as a weird proxy "owner" ref
 	// It's used in a few places. Stop using it, and optimially replace all uses please
@@ -556,7 +556,7 @@ DEFINE_INTERACTABLE(/obj/item)
 
 /obj/item/vv_get_dropdown()
 	. = ..()
-	VV_DROPDOWN_OPTION(VV_HK_ADD_FANTASY_AFFIX, "Add Fantasy Affix")
+	VV_DROPDOWN_OPTION("Item", VV_HK_ADD_FANTASY_AFFIX, "Add Fantasy Affix")
 
 /obj/item/vv_do_topic(list/href_list)
 	. = ..()
